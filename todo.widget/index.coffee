@@ -50,10 +50,10 @@ updateText: (number, tasks, newContent) ->
     if isCompleted
       el.addClass('completed')
       row.find('.editBtn').hide()
-      row.find('.delBtn').show()
+      row.find('.delBtn').css('display', '')
     else
       el.removeClass('completed')
-      row.find('.editBtn').show()
+      row.find('.editBtn').css('display', '')
       row.find('.delBtn').hide()
   else
     el.text("")
@@ -104,9 +104,9 @@ afterRender: (newContent) ->
     taskText = taskEl.text().slice(bulletPoint.length + 1)
     return if taskText == ""
 
-    # Hide task text and edit button, show input
+    # Hide task text and buttons, show input
     taskEl.hide()
-    taskRow.find('.editBtn').hide()
+    taskRow.find('.btn-group').hide()
     inputEl = $('<input type="text" class="editInput">')
     inputEl.val(taskText)
     inputEl.insertAfter(taskEl)
@@ -119,7 +119,7 @@ afterRender: (newContent) ->
         newText = inputEl.val().trim()
         inputEl.remove()
         taskEl.show()
-        taskRow.find('.editBtn').show()
+        taskRow.find('.btn-group').show()
 
         if newText != "" && newText != taskText
           idx = root.tasks.indexOf(taskText)
@@ -137,14 +137,14 @@ afterRender: (newContent) ->
         # Cancel edit
         inputEl.remove()
         taskEl.show()
-        taskRow.find('.editBtn').show()
+        taskRow.find('.btn-group').show()
 
     # Blur also cancels
     inputEl.on 'blur', =>
       if inputEl.parent().length
         inputEl.remove()
         taskEl.show()
-        taskRow.find('.editBtn').show()
+        taskRow.find('.btn-group').show()
 
   # Click Del button on completed task to permanently delete
   $(newContent).find(".delBtn").on 'click', (event) =>
@@ -252,10 +252,18 @@ style: """
     background-color: rgba(0, 0, 0, 0.3);
   }
 
-  .editBtn {
+  .btn-group
     display: none;
-    position: absolute;
-    right: 30px;
+    margin-left: auto;
+    flex-shrink: 0;
+
+  .task-row:hover .btn-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .editBtn {
     padding: 2px 6px;
     font-size: 9px;
     color: rgba(255, 255, 255, 0.6);
@@ -266,9 +274,6 @@ style: """
   }
 
   .delBtn {
-    display: none;
-    position: absolute;
-    right: 0;
     padding: 2px 6px;
     font-size: 9px;
     color: rgba(255, 100, 100, 0.9);
@@ -276,14 +281,6 @@ style: """
     user-select: none;
     background-color: rgba(0, 0, 0, 0.5);
     border-radius: 4px;
-  }
-
-  .task-row:hover .editBtn {
-    display: block;
-  }
-
-  .task-row:hover .delBtn {
-    display: block;
   }
 
   .editInput {
@@ -347,31 +344,31 @@ render: () -> """
       <span class="title">Text</span>
     </div>
     <hr style="border: 0; height: 2px; background-color: #FFFFFF; user-select: none;">
-    <div class='task-row'><div class='txt-task task1'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task2'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task3'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task4'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task5'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task6'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task7'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task8'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task9'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task10'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task11'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task12'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task13'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task14'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task15'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task16'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task17'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task18'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task19'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task20'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task21'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task22'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task23'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task24'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
-    <div class='task-row'><div class='txt-task task25'></div><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div>
+    <div class='task-row'><div class='txt-task task1'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task2'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task3'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task4'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task5'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task6'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task7'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task8'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task9'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task10'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task11'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task12'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task13'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task14'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task15'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task16'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task17'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task18'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task19'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task20'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task21'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task22'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task23'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task24'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
+    <div class='task-row'><div class='txt-task task25'></div><div class='btn-group'><span class='editBtn'>Edit</span><span class='delBtn'>Del</span></div></div>
      <div class='add-container'> 
         <input type="text" id="myInput" placeholder="New Task..."><span class="addBtn" id="addBtnID">Add</span>
      </div>
