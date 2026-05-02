@@ -5,6 +5,7 @@ title_font_size = 20
 memo_font_size = 12
 screen_width = 200
 screen_height = 300
+gap_height = 20 # Space between todo and memo widgets
 
 # ------------------------------------------------------------------
 
@@ -15,8 +16,9 @@ root.memoText = ""
 root.readingFile = true
 
 memofile = "./.memo.txt"
+todoheightfile = "../.todo_height.txt" # Height file written by todo widget
 
-command: "echo ''" # empty command to trigger periodic update
+command: "cat #{todoheightfile} 2>/dev/null || echo ''" # Read todo height with fallback
 
 standardizeMemo: () ->
   if (root.readingFile)
@@ -72,6 +74,13 @@ update: (output, newContent) ->
   memoDisplay = $(newContent).find('.memo-display')
   memoDisplay.text(memoText)
 
+  # Position memo below todo widget
+  container = $(newContent).find('.container')
+  todoHeight = parseInt(output) || 0
+  baseTop = window.screen.height * 0.02 # 2% matches todo's top position
+  memoTopPx = baseTop + todoHeight + gap_height
+  container.css('top', memoTopPx + 'px')
+
 refreshFrequency: 1000
 
 style: """
@@ -83,7 +92,6 @@ style: """
 
   color: #000
   font-color: #ca9991
-  top: 2%
   left: 1%
   font-family: Helvetica, sans-serif
   font-size: 10px
@@ -93,7 +101,7 @@ style: """
   .container
     text-align: left
     display: block
-    position: relative
+    position: absolute
     width: #{screen_width}px
     height: #{screen_height}px
     overflow: hidden

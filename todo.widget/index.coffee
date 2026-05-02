@@ -18,6 +18,7 @@ root.readingFile = true
 
 max_tasks = 25
 todolistfile = "./.todo.txt" # File names that start with '.' are hidden files
+heightfile = "../.todo_height.txt" # Shared height file for memo widget positioning
 
 command: "echo ''" # empty command to trigger periodic update
 
@@ -38,6 +39,13 @@ standardizeTasks: () ->
 
     root.readingFile = false
   return root.tasks.concat(root.completedTasks)
+
+writeWidgetHeight: (newContent) ->
+  container = $(newContent).find('.container')
+  if container.length
+    h = container[0].offsetHeight
+    if h > 0
+      @run "echo -n \"#{h}\" > #{heightfile}"
   
 updateText: (number, tasks, newContent) ->
   allTasks = tasks
@@ -70,6 +78,7 @@ afterRender: (newContent) ->
   refreshDOM = =>
     allTasks = root.tasks.concat(root.completedTasks)
     @updateText(i, allTasks, newContent) for i in [0..(max_tasks - 1)]
+    @writeWidgetHeight(newContent)
 
   # Click task text to toggle completed/active
   $(newContent).find(".txt-task").on 'click', (event) =>
@@ -196,6 +205,8 @@ update: (output, newContent) ->
 
   @updateText(i, tasks, newContent) for i in [0..(max_tasks - 1)]
 
+  @writeWidgetHeight(newContent)
+
 refreshFrequency: 1000
 
 style: """
@@ -220,7 +231,7 @@ style: """
     text-align: left
     display: block
     width: #{screen_width}px
-    height: 100%
+    height: auto
     overflow: hidden
     background-color: rgba(0, 0, 0, 0.2)
     padding: 15px
